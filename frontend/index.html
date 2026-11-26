@@ -1,0 +1,123 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>FinTrack</title>
+
+    <link rel="stylesheet" href="/style.css">
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <h2>FinTrack</h2>
+
+        <nav>
+            <a href="/" class="active">Главная</a>
+            <a href="#">Операции</a>
+            <a href="#">Категории</a>
+            <a href="#">Бюджет</a>
+            <a href="#">Профиль</a>
+        </nav>
+    </aside>
+
+    <main class="content">
+
+        <header>
+            <h1>Финансовая панель</h1>
+            <p>Обзор ваших финансов</p>
+        </header>
+
+        <section class="cards">
+
+            <div class="card">
+                <p>Общий баланс</p>
+                <h2 id="balance">Загрузка...</h2>
+            </div>
+
+            <div class="card">
+                <p>Доходы</p>
+                <h2 id="income">Загрузка...</h2>
+            </div>
+
+            <div class="card">
+                <p>Расходы</p>
+                <h2 id="expenses">Загрузка...</h2>
+            </div>
+
+        </section>
+
+        <section class="transactions">
+
+            <h2>Добавить операцию</h2>
+
+            <form id="transaction-form">
+
+                <input
+                    type="text"
+                    id="title"
+                    placeholder="Название операции"
+                    maxlength="150"
+                    required
+                >
+
+                <input
+                    type="text"
+                    id="category"
+                    placeholder="Категория"
+                    maxlength="100"
+                    required
+                >
+
+                <input
+                    type="number"
+                    id="amount"
+                    placeholder="Сумма"
+                    min="0.01"
+                    step="0.01"
+                    required
+                >
+
+                <select id="type">
+                    <option value="income">Доход</option>
+                    <option value="expense">Расход</option>
+                </select>
+
+                <button type="submit">Добавить операцию</button>
+
+            </form>
+
+            <p id="form-message"></p>
+
+        </section>
+
+        <section class="transactions">
+
+            <h2>Последние операции</h2>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Название</th>
+                        <th>Категория</th>
+                        <th>Сумма</th>
+                    </tr>
+                </thead>
+
+                <tbody id="transaction-list">
+                </tbody>
+
+            </table>
+
+        </section>
+
+    </main>
+
+    <script src="/app.js"></script>
+
+</body>
+</html>
